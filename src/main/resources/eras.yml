@@ -1,0 +1,310 @@
+# ==============================================================================
+# EraDirector - Ordered Era Progression Definitions
+#
+# Unlock Modes:
+#   CALENDAR  - Unlocks automatically after duration-hours
+#   MILESTONE - Unlocks when all listed goals reach 100%
+#   HYBRID    - Unlocks when EITHER all milestones finish OR duration-hours expires
+#
+# Goal Types:
+#   ITEM_CONTRIBUTION           - Players donate items via /era contribute [hand|all]
+#   MOB_KILL                    - EntityType names (e.g., ZOMBIE, BLAZE, BREEZE)
+#   BLOCK_MINE                  - Material names (e.g., IRON_ORE, DEEPSLATE_IRON_ORE)
+#   UNIQUE_PLAYERS_ADVANCEMENT  - Namespaced advancement key (e.g., minecraft:story/iron_tools)
+# ==============================================================================
+
+eras:
+  - id: "era_1_iron"
+    display-name: "Era I: Iron & Foundations"
+    description: "Overworld survival, iron economy, and town building. The Nether and Diamonds remain sealed."
+    unlock-mode: "HYBRID"
+    duration-hours: 72
+    goals:
+      - id: "iron_stockpile"
+        display-name: "Community Iron Stockpile"
+        type: "ITEM_CONTRIBUTION"
+        targets:
+          - "IRON_INGOT"
+        base-target: 2048
+        max-percent-per-player: 25.0
+      - id: "iron_excavation"
+        display-name: "Iron Ore Excavated"
+        type: "BLOCK_MINE"
+        targets:
+          - "IRON_ORE"
+          - "DEEPSLATE_IRON_ORE"
+        base-target: 1500
+        max-percent-per-player: 25.0
+      - id: "overworld_cull"
+        display-name: "Hostile Mobs Defeated"
+        type: "MOB_KILL"
+        targets:
+          - "ZOMBIE"
+          - "SKELETON"
+          - "CREEPER"
+          - "SPIDER"
+        base-target: 1200
+        max-percent-per-player: 25.0
+      - id: "iron_pioneers"
+        display-name: "Players Reaching Iron Tools"
+        type: "UNIQUE_PLAYERS_ADVANCEMENT"
+        targets:
+          - "minecraft:story/iron_tools"
+        base-target: 8
+        max-percent-per-player: 100.0
+    locks:
+      dimensions:
+        - "NETHER"
+        - "THE_END"
+      end-portal-frames: true
+      crafting:
+        - "DIAMOND_HELMET"
+        - "DIAMOND_CHESTPLATE"
+        - "DIAMOND_LEGGINGS"
+        - "DIAMOND_BOOTS"
+        - "DIAMOND_SWORD"
+        - "DIAMOND_PICKAXE"
+        - "DIAMOND_AXE"
+        - "DIAMOND_SHOVEL"
+        - "DIAMOND_HOE"
+        - "ENCHANTING_TABLE"
+        - "BREWING_STAND"
+        - "ENDER_CHEST"
+        - "CRAFTER"
+        - "MACE"
+        - "END_CRYSTAL"
+      smithing:
+        - "NETHERITE_HELMET"
+        - "NETHERITE_CHESTPLATE"
+        - "NETHERITE_LEGGINGS"
+        - "NETHERITE_BOOTS"
+        - "NETHERITE_SWORD"
+        - "NETHERITE_PICKAXE"
+        - "NETHERITE_AXE"
+        - "NETHERITE_SHOVEL"
+        - "NETHERITE_HOE"
+      villager-trade-materials:
+        - "DIAMOND_HELMET"
+        - "DIAMOND_CHESTPLATE"
+        - "DIAMOND_LEGGINGS"
+        - "DIAMOND_BOOTS"
+        - "DIAMOND_SWORD"
+        - "DIAMOND_PICKAXE"
+        - "DIAMOND_AXE"
+        - "DIAMOND_SHOVEL"
+        - "DIAMOND_HOE"
+      villager-trade-enchantments:
+        - "minecraft:mending"
+      max-enchant-level: 15
+      max-enchant-tier: 2
+    catchup-kit: []
+
+  - id: "era_2_nether"
+    display-name: "Era II: The Nether Frontier"
+    description: "The Nether opens alongside Diamond gear, Potions, and Enchanting. Netherite and The End stay sealed."
+    unlock-mode: "HYBRID"
+    duration-hours: 96
+    goals:
+      - id: "nether_gold_tribute"
+        display-name: "Gold Ingots Contributed"
+        type: "ITEM_CONTRIBUTION"
+        targets:
+          - "GOLD_INGOT"
+        base-target: 1536
+        max-percent-per-player: 25.0
+      - id: "blaze_hunt"
+        display-name: "Blazes Slain"
+        type: "MOB_KILL"
+        targets:
+          - "BLAZE"
+        base-target: 450
+        max-percent-per-player: 25.0
+      - id: "quartz_harvest"
+        display-name: "Nether Quartz Mined"
+        type: "BLOCK_MINE"
+        targets:
+          - "NETHER_QUARTZ_ORE"
+        base-target: 2000
+        max-percent-per-player: 25.0
+      - id: "fortress_scouts"
+        display-name: "Players Discovering a Fortress"
+        type: "UNIQUE_PLAYERS_ADVANCEMENT"
+        targets:
+          - "minecraft:nether/find_fortress"
+        base-target: 6
+        max-percent-per-player: 100.0
+    locks:
+      dimensions:
+        - "THE_END"
+      end-portal-frames: true
+      crafting:
+        - "CRAFTER"
+        - "MACE"
+        - "END_CRYSTAL"
+      smithing:
+        - "NETHERITE_HELMET"
+        - "NETHERITE_CHESTPLATE"
+        - "NETHERITE_LEGGINGS"
+        - "NETHERITE_BOOTS"
+        - "NETHERITE_SWORD"
+        - "NETHERITE_PICKAXE"
+        - "NETHERITE_AXE"
+        - "NETHERITE_SHOVEL"
+        - "NETHERITE_HOE"
+      villager-trade-materials: []
+      villager-trade-enchantments:
+        - "minecraft:mending"
+      max-enchant-level: 30
+      max-enchant-tier: 3
+    catchup-kit:
+      - material: "IRON_HELMET"
+        amount: 1
+        display-name: "<aqua>Frontier Iron Helmet</aqua>"
+        enchantments:
+          "minecraft:protection": 2
+      - material: "IRON_CHESTPLATE"
+        amount: 1
+        display-name: "<aqua>Frontier Iron Chestplate</aqua>"
+        enchantments:
+          "minecraft:protection": 2
+      - material: "IRON_LEGGINGS"
+        amount: 1
+        display-name: "<aqua>Frontier Iron Leggings</aqua>"
+        enchantments:
+          "minecraft:protection": 2
+      - material: "IRON_BOOTS"
+        amount: 1
+        display-name: "<aqua>Frontier Iron Boots</aqua>"
+        enchantments:
+          "minecraft:protection": 2
+      - material: "IRON_PICKAXE"
+        amount: 1
+        display-name: "<aqua>Frontier Pickaxe</aqua>"
+        enchantments:
+          "minecraft:efficiency": 2
+          "minecraft:unbreaking": 2
+      - material: "SHIELD"
+        amount: 1
+      - material: "COOKED_BEEF"
+        amount: 32
+      - material: "TORCH"
+        amount: 32
+
+  - id: "era_3_trials"
+    display-name: "Era III: Trial Chambers & Heavy Combat"
+    description: "Netherite, Mending, Redstone Crafters, and Trial Chambers unlock. Prepare the server for The End."
+    unlock-mode: "HYBRID"
+    duration-hours: 120
+    goals:
+      - id: "copper_forging"
+        display-name: "Copper Blocks Contributed"
+        type: "ITEM_CONTRIBUTION"
+        targets:
+          - "COPPER_BLOCK"
+        base-target: 1024
+        max-percent-per-player: 25.0
+      - id: "breeze_slayer"
+        display-name: "Breezes Defeated"
+        type: "MOB_KILL"
+        targets:
+          - "BREEZE"
+        base-target: 200
+        max-percent-per-player: 25.0
+      - id: "ancient_debris_haul"
+        display-name: "Ancient Debris Mined"
+        type: "BLOCK_MINE"
+        targets:
+          - "ANCIENT_DEBRIS"
+        base-target: 120
+        max-percent-per-player: 25.0
+      - id: "trial_challengers"
+        display-name: "Players Entering Trial Chambers"
+        type: "UNIQUE_PLAYERS_ADVANCEMENT"
+        targets:
+          - "minecraft:adventure/minecraft_trials_edition"
+        base-target: 6
+        max-percent-per-player: 100.0
+    locks:
+      dimensions:
+        - "THE_END"
+      end-portal-frames: true
+      crafting:
+        - "END_CRYSTAL"
+      smithing: []
+      villager-trade-materials: []
+      villager-trade-enchantments: []
+      max-enchant-level: 0
+      max-enchant-tier: 0
+    catchup-kit:
+      - material: "DIAMOND_CHESTPLATE"
+        amount: 1
+        display-name: "<light_purple>Challenger Chestplate</light_purple>"
+        enchantments:
+          "minecraft:protection": 3
+          "minecraft:unbreaking": 2
+      - material: "DIAMOND_PICKAXE"
+        amount: 1
+        display-name: "<light_purple>Challenger Pickaxe</light_purple>"
+        enchantments:
+          "minecraft:efficiency": 3
+          "minecraft:unbreaking": 2
+      - material: "DIAMOND_SWORD"
+        amount: 1
+        display-name: "<light_purple>Challenger Blade</light_purple>"
+        enchantments:
+          "minecraft:sharpness": 3
+      - material: "GOLDEN_CARROT"
+        amount: 32
+      - material: "EXPERIENCE_BOTTLE"
+        amount: 32
+
+  - id: "era_4_end"
+    display-name: "Era IV: The End & Ascension"
+    description: "The End portal awakens. Defeat the Ender Dragon, claim Elytras, and build without limits."
+    unlock-mode: "CALENDAR"
+    duration-hours: 0
+    goals: []
+    locks:
+      dimensions: []
+      end-portal-frames: false
+      crafting: []
+      smithing: []
+      villager-trade-materials: []
+      villager-trade-enchantments: []
+      max-enchant-level: 0
+      max-enchant-tier: 0
+    catchup-kit:
+      - material: "DIAMOND_HELMET"
+        amount: 1
+        display-name: "<gold>Ascendant Helmet</gold>"
+        enchantments:
+          "minecraft:protection": 3
+          "minecraft:unbreaking": 3
+      - material: "DIAMOND_CHESTPLATE"
+        amount: 1
+        display-name: "<gold>Ascendant Chestplate</gold>"
+        enchantments:
+          "minecraft:protection": 3
+          "minecraft:unbreaking": 3
+      - material: "DIAMOND_LEGGINGS"
+        amount: 1
+        display-name: "<gold>Ascendant Leggings</gold>"
+        enchantments:
+          "minecraft:protection": 3
+          "minecraft:unbreaking": 3
+      - material: "DIAMOND_BOOTS"
+        amount: 1
+        display-name: "<gold>Ascendant Boots</gold>"
+        enchantments:
+          "minecraft:protection": 3
+          "minecraft:feather_falling": 3
+      - material: "DIAMOND_PICKAXE"
+        amount: 1
+        display-name: "<gold>Ascendant Pickaxe</gold>"
+        enchantments:
+          "minecraft:efficiency": 4
+          "minecraft:unbreaking": 3
+      - material: "ENDER_PEARL"
+        amount: 16
+      - material: "GOLDEN_CARROT"
+        amount: 48

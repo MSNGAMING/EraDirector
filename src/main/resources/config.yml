@@ -1,0 +1,102 @@
+# ==============================================================================
+# EraDirector - Main Configuration
+# All text supports Kyori MiniMessage formatting: https://docs.advntr.dev/minimessage/
+# ==============================================================================
+
+storage:
+  # SQLite database file relative to plugins/EraDirector/
+  sqlite-file: "eradirector.db"
+  # SQLite supports a single concurrent writer; 1 connection with WAL mode prevents SQLITE_BUSY locks.
+  pool-size: 1
+
+dynamic-scaling:
+  # Gently scales milestone targets based on active unique players so defaults fit both 6-player and 150-player SMPs.
+  enabled: true
+  # Player count where target multiplier equals 1.0x
+  baseline-players: 15
+  # Floor and ceiling for active player count used in scaling math
+  min-players: 4
+  max-players: 150
+  # Players seen within this many days count as "active"
+  active-window-days: 7
+  # Sub-linear exponent (0.75 = gentler curve than strict linear scaling)
+  scale-exponent: 0.75
+
+timer:
+  # How often (in seconds) the global scheduler checks calendar/hybrid timers and refreshes active player snapshots
+  check-interval-seconds: 10
+  # How often (in seconds) online player playtime is flushed to memory/SQLite
+  playtime-tick-seconds: 30
+
+feedback:
+  # Per-UUID cooldown (ms) for blocked-action notifications so players never get spammed
+  cooldown-millis: 2000
+  # Vanilla sound key played when an action is gated by the current era
+  blocked-sound: "minecraft:block.note_block.bass"
+  blocked-sound-volume: 0.8
+  blocked-sound-pitch: 0.7
+
+catchup:
+  enabled: true
+  # Catch-up only activates once the server reaches this 0-based era index (1 = Era 2+)
+  min-era-index: 1
+  # Players below this tracked playtime qualify for Catch-Up mode
+  max-playtime-hours: 12.0
+  # Maximum XP multiplier at 0 hours played; smoothly tapers down to 1.0x at max-playtime-hours
+  max-xp-multiplier: 2.0
+  # Percentage reduction to anvil repair/combine XP level costs (0-90)
+  anvil-discount-percent: 35
+  # Percentage reduction to enchanting table level requirements (0-90)
+  enchant-discount-percent: 30
+
+bossbar:
+  enabled-by-default: true
+  # Valid Adventure BossBar colors: PINK, BLUE, RED, GREEN, YELLOW, PURPLE, WHITE
+  color: "BLUE"
+  # Valid overlays: PROGRESS, NOTCHED_6, NOTCHED_10, NOTCHED_12, NOTCHED_20
+  overlay: "NOTCHED_10"
+  update-interval-seconds: 5
+  title-format: "<gold><bold><era_name></bold></gold> <dark_gray>|</dark_gray> <aqua><progress>%</aqua> <dark_gray>|</dark_gray> <gray><time_remaining></gray>"
+
+discord:
+  enabled: false
+  webhook-url: ""
+  username: "EraDirector"
+  notify-on-unlock: true
+  notify-on-admin-override: true
+  # Milestone percentage thresholds that trigger a one-time Discord announcement per goal
+  milestone-thresholds:
+    - 50
+    - 90
+
+messages:
+  prefix: "<dark_gray>[<gold><bold>EraDirector</bold></gold>]</dark_gray> "
+  no-permission: "<red>You do not have permission to do that.</red>"
+  player-only: "<red>This command can only be executed by a player.</red>"
+  reloaded: "<green>Configuration and era definitions reloaded successfully.</green>"
+
+  action-blocked: "<red>Locked in <gold><era_name></gold>:</red> <gray><reason>.</gray> <yellow>Progress: <progress>%</yellow> <dark_gray>(<time_remaining>)</dark_gray>"
+  era-unlocked-broadcast: "<gradient:#ffd700:#ff8c00><bold>NEW ERA UNLOCKED!</bold></gradient> <white>The server has entered <gold><bold><era_name></bold></gold>!</white> <gray><description></gray>"
+  milestone-threshold-broadcast: "<aqua><goal_name></aqua> <gray>reached</gray> <green><bold><threshold>%</bold></green> <gray>toward unlocking the next era!</gray>"
+
+  contribute-success: "<green>Contributed <white><amount>x <item></white> toward <aqua><goal_name></aqua>!</green> <gray>(Global: <current>/<target> | Your cap left: <cap_left>)</gray>"
+  contribute-none-matching: "<red>No items matching active contribution goals were found.</red>"
+  contribute-cap-reached: "<yellow>You have reached your personal contribution cap for <aqua><goal_name></aqua> (<cap> max). Let other players help push the era forward!</yellow>"
+  contribute-goal-complete: "<green><aqua><goal_name></aqua> is already 100% complete!</green>"
+  contribute-final-era: "<gold>The server is already in the final era. No further contributions are needed.</gold>"
+
+  catchup-graduated: "<gradient:#55ff55:#00aaaa><bold>Catch-Up Complete!</bold></gradient> <gray>You have graduated out of Late-Joiner Catch-Up mode. Welcome to full SMP progression!</gray>"
+  catchup-not-eligible: "<red>You are not currently eligible for Catch-Up kits in this era.</red>"
+  catchup-already-claimed: "<yellow>You have already claimed the Catch-Up kit for <gold><era_name></gold>.</yellow>"
+  catchup-no-kit: "<yellow>No Catch-Up kit is configured for <gold><era_name></gold>.</yellow>"
+  catchup-inventory-full: "<red>You need at least <white><slots></white> empty inventory slots to claim your Catch-Up kit.</red>"
+  catchup-claimed: "<green>Claimed the <gold><era_name></gold> Catch-Up kit!</green>"
+
+  bossbar-enabled: "<green>Era progression BossBar enabled.</green>"
+  bossbar-disabled: "<yellow>Era progression BossBar disabled.</yellow>"
+
+  admin-era-set: "<green>Active era set to <gold><era_name></gold> (<era_id>).</green>"
+  admin-era-not-found: "<red>Unknown era ID: <white><era_id></white>.</red>"
+  admin-already-final: "<yellow>The server is already in the final era.</yellow>"
+  admin-progress-added: "<green>Added <white><amount></white> progress to <aqua><goal_id></aqua> (<current>/<target>).</green>"
+  admin-goal-not-found: "<red>Unknown goal ID in current era: <white><goal_id></white>.</red>"

@@ -1,0 +1,20 @@
+# Maven build outputs
+target/
+dependency-reduced-pom.xml
+
+# IDE files
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Local server / runtime artifacts
+*.db
+*.db-shm
+*.db-wal
+logs/

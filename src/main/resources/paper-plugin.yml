@@ -1,0 +1,26 @@
+name: EraDirector
+version: '${project.version}'
+main: com.nexusdev.eradirector.EraDirectorPlugin
+description: Anti-Two-Week-Phase SMP Progression & Catch-Up Director
+author: NexusDev
+api-version: '1.21'
+folia-supported: true
+
+dependencies:
+  server:
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    floodgate:
+      load: BEFORE
+      required: false
+      join-classpath: true
+
+permissions:
+  eraprogression.use:
+    description: Allows viewing era progress, contributing items, toggling bossbar, and claiming catch-up kits.
+    default: true
+  eraprogression.admin:
+    description: Allows advancing eras, modifying progress, reloading configs, and inspecting players.
+    default: op
